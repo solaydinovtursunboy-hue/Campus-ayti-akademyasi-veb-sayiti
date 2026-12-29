@@ -557,17 +557,17 @@ export const translations: Record<Language, TranslationSchema> = {
       members: {
         nursaid: {
           role: 'Direktor',
-          focus: 'Boshqaruv va ta’lim sifati',
+          focus: 'Strategiya & Yo‘nalish',
           bio: 'Akademiya strategiyasi, ta’lim sifati va o‘quvchilar natijalariga mas’ul. Ota-onalar hamda yoshlarning har bir taklifini shaxsan ko‘rib chiqadi.',
         },
         ruxshona: {
           role: 'Xodim / Ustoz',
-          focus: 'Dasturlash va mantiq asoslari',
+          focus: 'Amaliyot & Qo‘llab-quvvatlash',
           bio: 'Boshlang‘ich dasturlash va mantiqiy fikrlash darslarini olib boradi. Murakkab mavzularni sodda misollar bilan tushuntirib, har bir o‘quvchiga individual yondashadi.',
         },
         javlonbek: {
           role: 'Xodim / Ustoz',
-          focus: 'Robototexnika va amaliyot',
+          focus: 'Texnik mentorlik',
           bio: 'Robototexnika amaliyoti, sxemalar yig‘ish va muhandislik loyihalariga rahbarlik qiladi. Yakshanba kungi laboratoriya mashg‘ulotlarida jamoaviy loyihalarni yo‘naltiradi.',
         },
       },
@@ -982,17 +982,17 @@ export const translations: Record<Language, TranslationSchema> = {
       members: {
         nursaid: {
           role: 'Директор',
-          focus: 'Управление и качество обучения',
+          focus: 'Стратегия и направление',
           bio: 'Отвечает за стратегию академии, качество занятий и результаты учеников. Лично рассматривает каждое предложение родителей и молодёжи.',
         },
         ruxshona: {
           role: 'Сотрудник / Преподаватель',
-          focus: 'Программирование и логика',
+          focus: 'Практика и поддержка',
           bio: 'Ведёт уроки начального программирования и алгоритмического мышления, просто объясняя сложные темы.',
         },
         javlonbek: {
           role: 'Сотрудник / Преподаватель',
-          focus: 'Робототехника и практика',
+          focus: 'Техническое менторство',
           bio: 'Руководит практическими занятиями по робототехнике, сборке схем и воскресными командными проектами.',
         },
       },
@@ -1407,17 +1407,17 @@ export const translations: Record<Language, TranslationSchema> = {
       members: {
         nursaid: {
           role: 'Director',
-          focus: 'Leadership & teaching quality',
+          focus: 'Strategy & Direction',
           bio: 'Leads academy strategy, teaching standards, and student outcomes. Personally reviews every suggestion from families and learners.',
         },
         ruxshona: {
           role: 'Staff / Instructor',
-          focus: 'Coding & logic foundations',
+          focus: 'Practice & Support',
           bio: 'Teaches beginner coding and logical problem-solving with clear, relatable examples tailored to each student.',
         },
         javlonbek: {
           role: 'Staff / Instructor',
-          focus: 'Robotics & lab engineering',
+          focus: 'Technical Mentorship',
           bio: 'Leads robotics practice, circuit wiring, and engineering prototypes including Sunday team lab workshops.',
         },
       },

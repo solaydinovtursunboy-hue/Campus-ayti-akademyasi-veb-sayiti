@@ -1,5 +1,7 @@
 import { ShieldCheck } from 'lucide-react';
 import { TEAM_MEMBERS, type TeamMember } from '../data/academy';
+import { translations } from '../data/translations';
+import type { Language } from '../data/types';
 import { useReveal } from '../hooks/useReveal';
 import { TiltCard } from './TiltCard';
 
@@ -42,10 +44,22 @@ function MonogramAvatar({ member, large = false }: { member: TeamMember; large?:
   );
 }
 
-export function TeamSection() {
+export function TeamSection({ lang }: { lang: Language }) {
+  const t = translations[lang].team;
   const reveal = useReveal();
   const director = TEAM_MEMBERS.find((m) => m.id === 'nursaid') ?? TEAM_MEMBERS[0];
   const teachers = TEAM_MEMBERS.filter((m) => m.id !== 'nursaid');
+  const getMemberCopy = (member: TeamMember) => {
+    const map = t.members as Record<string, { role: string; focus: string; bio: string }>;
+    return (
+      map[member.id] ?? {
+        role: member.role,
+        focus: member.focus,
+        bio: member.bio,
+      }
+    );
+  };
+  const directorCopy = getMemberCopy(director);
 
   return (
     <section
@@ -61,14 +75,14 @@ export function TeamSection() {
         >
           <div className="max-w-xl">
             <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-400">
-              Bizning jamoa
+              {t.kicker}
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
-              O‘quvchilar bilan birga ishlaydigan ustozlar
+              {t.heading}
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-sm">
-            Har bir guruh kichik tarkibda yuritiladi, shuning uchun ustozlar har bir ishtirokchiga alohida e’tibor beradi.
+            {t.subheading}
           </p>
         </div>
 
@@ -87,21 +101,21 @@ export function TeamSection() {
                       </h3>
                       <ShieldCheck
                         className="w-5 h-5 text-cyan-600 dark:text-cyan-400 shrink-0"
-                        aria-label="Rahbariyat"
+                        aria-label={t.leadershipAria}
                       />
                     </div>
                     <p className="mt-1 text-sm font-semibold text-cyan-700 dark:text-cyan-300">
-                      {director.role}
+                      {directorCopy.role}
                     </p>
                     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      {director.focus}
+                      {directorCopy.focus}
                     </p>
                   </div>
                 </div>
 
                 <div className="md:col-span-7 md:border-l md:border-slate-200/80 dark:md:border-slate-800 md:pl-8">
                   <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
-                    {director.bio}
+                    {directorCopy.bio}
                   </p>
                 </div>
               </div>
@@ -109,36 +123,40 @@ export function TeamSection() {
           </TiltCard>
 
           {/* Team Members: Ruxshona & Javlonbek */}
-          {teachers.map((member) => (
-            <TiltCard
-              key={member.id}
-              maxTilt={5}
-              className="md:col-span-6 rounded-2xl flex"
-            >
-              <article className="flex flex-col w-full rounded-2xl p-7 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/65 backdrop-blur-xl hover:border-indigo-400/60 dark:hover:border-cyan-400/45 transition-colors">
-                <div className="flex items-center gap-4">
-                  <MonogramAvatar member={member} />
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                      {member.name}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-semibold text-slate-600 dark:text-cyan-300">
-                      {member.role}
-                    </p>
+          {teachers.map((member) => {
+            const memberCopy = getMemberCopy(member);
+            return (
+              <TiltCard
+                key={member.id}
+                maxTilt={5}
+                className="md:col-span-6 rounded-2xl flex"
+              >
+                <article className="flex flex-col w-full rounded-2xl p-7 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/65 backdrop-blur-xl hover:border-indigo-400/60 dark:hover:border-cyan-400/45 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <MonogramAvatar member={member} />
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                        {member.name}
+                      </h3>
+                      <p className="mt-0.5 text-sm font-semibold text-slate-600 dark:text-cyan-300">
+                        {memberCopy.role}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <p className="mt-5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
-                  {member.bio}
-                </p>
+                  <p className="mt-5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                    {memberCopy.bio}
+                  </p>
 
-                <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Yo‘nalish <span aria-hidden="true" className="mx-1.5 text-slate-300 dark:text-slate-700">·</span>{' '}
-                  <span className="text-slate-900 dark:text-slate-200">{member.focus}</span>
-                </div>
-              </article>
-            </TiltCard>
-          ))}
+                  <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {t.focusLabel}{' '}
+                    <span aria-hidden="true" className="mx-1.5 text-slate-300 dark:text-slate-700">·</span>{' '}
+                    <span className="text-slate-900 dark:text-slate-200">{memberCopy.focus}</span>
+                  </div>
+                </article>
+              </TiltCard>
+            );
+          })}
         </div>
       </div>
     </section>

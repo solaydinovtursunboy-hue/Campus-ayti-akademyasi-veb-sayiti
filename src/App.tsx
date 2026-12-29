@@ -15,6 +15,7 @@ import { MiniLabSection } from './components/MiniLabSection';
 import { Navbar } from './components/Navbar';
 import { ProfileModal } from './components/ProfileModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { SplashLoader } from './components/SplashLoader';
 import { TeamSection } from './components/TeamSection';
 import { YouTubeSection } from './components/YouTubeSection';
 import type { AdviceRecord, EnrollmentRecord } from './data/academy';
@@ -191,6 +192,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#050811] dark:text-slate-100 transition-colors duration-200">
+      <SplashLoader />
       <ScrollProgressBar />
 
       <Navbar
@@ -233,11 +235,12 @@ export default function App() {
 
         <Campus3DShowcase lang={lang} />
 
-        <YouTubeSection />
+        <YouTubeSection lang={lang} />
 
-        <TeamSection />
+        <TeamSection lang={lang} />
 
         <AdviceSection
+          lang={lang}
           onOpenAdvice={(topic) => openAdviceModal(topic)}
           recentAdvice={recentAdvice}
         />

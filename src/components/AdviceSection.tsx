@@ -1,14 +1,18 @@
 import { ArrowRight, MessageSquareText } from 'lucide-react';
-import { ADVICE_TOPICS, type AdviceRecord } from '../data/academy';
+import type { AdviceRecord } from '../data/academy';
+import { translations } from '../data/translations';
+import type { Language } from '../data/types';
 import { useReveal } from '../hooks/useReveal';
 import { MagneticWrap } from './MagneticButton';
 
 interface AdviceSectionProps {
+  lang: Language;
   onOpenAdvice: (presetTopic?: string) => void;
   recentAdvice: AdviceRecord[];
 }
 
-export function AdviceSection({ onOpenAdvice, recentAdvice }: AdviceSectionProps) {
+export function AdviceSection({ lang, onOpenAdvice, recentAdvice }: AdviceSectionProps) {
+  const t = translations[lang].advice;
   const reveal = useReveal();
 
   return (
@@ -31,16 +35,16 @@ export function AdviceSection({ onOpenAdvice, recentAdvice }: AdviceSectionProps
           {/* Left Callout */}
           <div className="lg:col-span-6">
             <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-400">
-              Ochiq muloqot
+              {t.kicker}
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
-              Akademiyani yaxshilash bo‘yicha maslahatingiz bormi?
+              {t.heading}
             </h2>
             <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[54ch]">
-              Yangi kurs ochish, dars vaqtlarini qulaylashtirish, laboratoriya jihozlari yoki o‘quvchilar uchun musobaqalar haqidagi har bir g‘oyani qabul qilamiz.
+              {t.subheading}
             </p>
             <p className="mt-4 inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30">
-              Direktor Nursaidga yuboriladi
+              {t.recipientBadge}
             </p>
 
             <div className="mt-8">
@@ -51,7 +55,7 @@ export function AdviceSection({ onOpenAdvice, recentAdvice }: AdviceSectionProps
                   className="inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm sm:text-base font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 rounded-xl shadow-[0_0_26px_-6px_rgba(34,211,238,0.65)] hover:shadow-[0_0_32px_-4px_rgba(34,211,238,0.85)] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#070b17]"
                 >
                   <MessageSquareText className="w-4 h-4" />
-                  <span>Maslahat yozish</span>
+                  <span>{t.cta}</span>
                 </button>
               </MagneticWrap>
             </div>
@@ -61,14 +65,14 @@ export function AdviceSection({ onOpenAdvice, recentAdvice }: AdviceSectionProps
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/65 backdrop-blur-xl p-6 sm:p-7">
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                Mavzuni tanlab darhol boshlang
+                {t.topicsTitle}
               </p>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Tanlangan mavzu maslahat oynasida avtomatik belgilanadi.
+                {t.topicsSubtitle}
               </p>
 
               <div className="mt-5 divide-y divide-slate-200 dark:divide-slate-800">
-                {ADVICE_TOPICS.map((topic) => (
+                {t.topics.map((topic) => (
                   <button
                     key={topic}
                     type="button"
@@ -85,7 +89,7 @@ export function AdviceSection({ onOpenAdvice, recentAdvice }: AdviceSectionProps
             {recentAdvice.length > 0 && (
               <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-6">
                 <p className="text-xs font-semibold text-cyan-700 dark:text-cyan-400">
-                  Shu brauzerda tayyorlangan so‘nggi maslahatlaringiz
+                  {t.recentTitle}
                 </p>
                 <div className="mt-3 space-y-3">
                   {recentAdvice.slice(0, 2).map((item) => (

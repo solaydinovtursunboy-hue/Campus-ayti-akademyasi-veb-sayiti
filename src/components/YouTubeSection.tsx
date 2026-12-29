@@ -9,6 +9,8 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { translations } from '../data/translations';
+import type { Language } from '../data/types';
 import { useReveal } from '../hooks/useReveal';
 import { TiltCard } from './TiltCard';
 
@@ -122,11 +124,14 @@ function extractYouTubeId(url: string): string | null {
 
 function VideoModal({
   lesson,
+  lang,
   onClose,
 }: {
   lesson: VideoLesson | null;
+  lang: Language;
   onClose: () => void;
 }) {
+  const t = translations[lang].youtube;
   const [playing, setPlaying] = useState(true);
   const [progress, setProgress] = useState(14);
   const [activeChapter, setActiveChapter] = useState(0);
@@ -171,10 +176,16 @@ function VideoModal({
   if (!lesson) return null;
 
   const youtubeId = extractYouTubeId(lesson.youtubeUrl);
+  const localizedLesson = t.lessons[lesson.id];
+  const displayTitle = localizedLesson?.title ?? lesson.title;
+  const displaySummary = localizedLesson?.summary ?? lesson.summary;
+  const displayChapters = localizedLesson?.chapters ?? lesson.chapters;
+  const displayCategory =
+    lesson.category === 'Robototexnika' ? t.tabs.robotics : t.tabs.programming;
   const externalLink =
     lesson.youtubeUrl.trim() ||
     `https://www.youtube.com/results?search_query=${encodeURIComponent(
-      `CAMPUS AYTI ${lesson.title}`
+      `CAMPUS AYTI ${displayTitle}`
     )}`;
 
   return (
@@ -194,21 +205,21 @@ function VideoModal({
         <div className="px-5 sm:px-6 py-4 border-b border-slate-800 flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium text-cyan-400">
-              {lesson.category} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span>{' '}
-              Ustoz: {lesson.instructor}
+              {displayCategory} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span>{' '}
+              {t.instructorPrefix}: {lesson.instructor}
             </p>
             <h3
               id="video-modal-title"
               className="mt-0.5 font-display text-lg sm:text-xl font-bold text-white truncate"
             >
-              {lesson.title}
+              {displayTitle}
             </h3>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Videoni yopish"
+            aria-label={t.closeAria}
             className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <X className="w-5 h-5" />
@@ -260,7 +271,7 @@ function VideoModal({
                   )}
                 </button>
                 <p className="mt-4 text-xs sm:text-sm font-medium text-slate-200 max-w-md">
-                  Dars ko‘rinishi (oflayn rejim). Haqiqiy YouTube havola kiritilganda video shu yerda to‘g‘ridan-to‘g‘ri ijro etiladi.
+                  {t.offlineNote}
                 </p>
               </div>
 
@@ -280,7 +291,7 @@ function VideoModal({
                   />
                 </div>
                 <div className="flex items-center justify-between text-xs text-slate-300 font-mono tabular-nums">
-                  <span>{lesson.chapters[activeChapter]?.time ?? '00:00'}</span>
+                  <span>{displayChapters[activeChapter]?.time ?? '00:00'}</span>
                   <span>{lesson.duration}</span>
                 </div>
               </div>
@@ -291,7 +302,7 @@ function VideoModal({
         {/* Details & Chapters */}
         <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <div className="md:col-span-7">
-            <p className="text-sm text-slate-300 leading-relaxed">{lesson.summary}</p>
+            <p className="text-sm text-slate-300 leading-relaxed">{displaySummary}</p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href={externalLink}
@@ -300,7 +311,7 @@ function VideoModal({
                 className="inline-flex items-center gap-2 min-h-10 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors"
               >
                 <Youtube className="w-4 h-4" />
-                <span>YouTube&apos;da ochish</span>
+                <span>{t.openYoutube}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 font-mono tabular-nums">
@@ -311,9 +322,9 @@ function VideoModal({
           </div>
 
           <div className="md:col-span-5">
-            <p className="text-xs font-semibold text-slate-400 mb-2">Dars bo‘limlari</p>
+            <p className="text-xs font-semibold text-slate-400 mb-2">{t.chaptersLabel}</p>
             <div className="space-y-1.5">
-              {lesson.chapters.map((chapter, idx) => (
+              {displayChapters.map((chapter, idx) => (
                 <button
                   key={chapter.time}
                   type="button"
@@ -342,7 +353,8 @@ function VideoModal({
   );
 }
 
-export function YouTubeSection() {
+export function YouTubeSection({ lang }: { lang: Language }) {
+  const t = translations[lang].youtube;
   const reveal = useReveal();
   const [activeCategory, setActiveCategory] = useState<LessonCategory>('Barchasi');
   const [activeLesson, setActiveLesson] = useState<VideoLesson | null>(null);
@@ -352,6 +364,9 @@ export function YouTubeSection() {
     activeCategory === 'Barchasi'
       ? videos
       : videos.filter((lesson) => lesson.category === activeCategory);
+
+  const getTabLabel = (cat: LessonCategory) =>
+    cat === 'Barchasi' ? t.tabs.all : cat === 'Robototexnika' ? t.tabs.robotics : t.tabs.programming;
 
   return (
     <section
@@ -373,20 +388,20 @@ export function YouTubeSection() {
         >
           <div className="max-w-xl">
             <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-              Bepul video kutubxona
+              {t.kicker}
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
-              YouTube darsliklar
+              {t.heading}
             </h2>
             <p className="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Darslardan tashqari uyda ham mustaqil takrorlash uchun tanlangan qisqa va tushunarli video qo‘llanmalar.
+              {t.subheading}
             </p>
           </div>
 
           {/* Interactive Category Filter Tabs */}
           <div
             role="tablist"
-            aria-label="Video darsliklar filtri"
+            aria-label={t.heading}
             className="inline-flex w-fit items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-slate-900/90 border border-slate-300/60 dark:border-slate-800"
           >
             {CATEGORIES.map((category) => {
@@ -404,7 +419,7 @@ export function YouTubeSection() {
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
-                  {category}
+                  {getTabLabel(category)}
                 </button>
               );
             })}
@@ -413,78 +428,86 @@ export function YouTubeSection() {
 
         {/* Video Cards Grid */}
         <div className="mt-11 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
-          {filteredLessons.map((lesson) => (
-            <TiltCard key={lesson.id} maxTilt={4} className="rounded-2xl flex">
-              <button
-                type="button"
-                onClick={() => setActiveLesson(lesson)}
-                className="group flex flex-col w-full text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/65 backdrop-blur-xl overflow-hidden transition-colors hover:border-cyan-500/60 dark:hover:border-cyan-400/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                {/* Thumbnail with Play Overlay */}
-                <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
-                  {!failedThumbs[lesson.id] ? (
-                    <img
-                      src={lesson.thumbnail}
-                      alt={lesson.title}
-                      referrerPolicy="no-referrer"
-                      onError={() =>
-                        setFailedThumbs((prev) => ({ ...prev, [lesson.id]: true }))
-                      }
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+          {filteredLessons.map((lesson) => {
+            const loc = t.lessons[lesson.id];
+            const cardTitle = loc?.title ?? lesson.title;
+            const cardSummary = loc?.summary ?? lesson.summary;
+            const cardCategory =
+              lesson.category === 'Robototexnika' ? t.tabs.robotics : t.tabs.programming;
+
+            return (
+              <TiltCard key={lesson.id} maxTilt={4} className="rounded-2xl flex">
+                <button
+                  type="button"
+                  onClick={() => setActiveLesson(lesson)}
+                  className="group flex flex-col w-full text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/65 backdrop-blur-xl overflow-hidden transition-colors hover:border-cyan-500/60 dark:hover:border-cyan-400/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                >
+                  {/* Thumbnail with Play Overlay */}
+                  <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
+                    {!failedThumbs[lesson.id] ? (
+                      <img
+                        src={lesson.thumbnail}
+                        alt={cardTitle}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedThumbs((prev) => ({ ...prev, [lesson.id]: true }))
+                        }
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-900 to-indigo-950 text-cyan-400">
+                        <Youtube className="w-12 h-12" />
+                      </div>
+                    )}
+
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"
                     />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-900 to-indigo-950 text-cyan-400">
-                      <Youtube className="w-12 h-12" />
+
+                    {/* Play Button Overlay */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-950/75 border border-cyan-400/60 text-cyan-300 backdrop-blur-md shadow-[0_0_24px_rgba(34,211,238,0.35)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-cyan-400 group-hover:text-slate-950">
+                        <Play className="w-6 h-6 fill-current ml-0.5" />
+                      </span>
                     </div>
-                  )}
 
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"
-                  />
-
-                  {/* Play Button Overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-950/75 border border-cyan-400/60 text-cyan-300 backdrop-blur-md shadow-[0_0_24px_rgba(34,211,238,0.35)] transition-transform duration-200 group-hover:scale-110 group-hover:bg-cyan-400 group-hover:text-slate-950">
-                      <Play className="w-6 h-6 fill-current ml-0.5" />
-                    </span>
+                    {/* Bottom Duration & Meta */}
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-medium text-white">
+                      <span className="text-cyan-300">{cardCategory}</span>
+                      <span className="font-mono px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/80 text-slate-100 tabular-nums">
+                        {lesson.duration}
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Bottom Duration & Meta */}
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-medium text-white">
-                    <span className="text-cyan-300">{lesson.category}</span>
-                    <span className="font-mono px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/80 text-slate-100 tabular-nums">
-                      {lesson.duration}
-                    </span>
+                  {/* Card Copy */}
+                  <div className="flex-1 flex flex-col p-5 sm:p-6">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors leading-snug">
+                      {cardTitle}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                      {cardSummary}
+                    </p>
+                    <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1.5">
+                        <UserRound className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+                        {t.instructorPrefix}: {lesson.instructor}
+                      </span>
+                      <span className="text-cyan-700 dark:text-cyan-400 group-hover:translate-x-0.5 transition-transform">
+                        {t.watchLabel}
+                      </span>
+                    </div>
                   </div>
-                </div>
-
-                {/* Card Copy */}
-                <div className="flex-1 flex flex-col p-5 sm:p-6">
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors leading-snug">
-                    {lesson.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
-                    {lesson.summary}
-                  </p>
-                  <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-                    <span className="inline-flex items-center gap-1.5">
-                      <UserRound className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-                      Ustoz: {lesson.instructor}
-                    </span>
-                    <span className="text-cyan-700 dark:text-cyan-400 group-hover:translate-x-0.5 transition-transform">
-                      Ko‘rish →
-                    </span>
-                  </div>
-                </div>
-              </button>
-            </TiltCard>
-          ))}
+                </button>
+              </TiltCard>
+            );
+          })}
         </div>
       </div>
 
       {/* Sleek Video Modal Player */}
-      <VideoModal lesson={activeLesson} onClose={() => setActiveLesson(null)} />
+      <VideoModal lesson={activeLesson} lang={lang} onClose={() => setActiveLesson(null)} />
     </section>
   );
 }
