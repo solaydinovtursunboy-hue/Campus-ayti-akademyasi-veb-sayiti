@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAMPUS AYTI — Robototexnika va dasturlash akademiyasi</title>
+    <meta
+      name="description"
+      content="Andijon viloyati, Oltinko'l tumanidagi zamonaviy robototexnika va boshlang'ich dasturlash akademiyasi. Oyiga 350 000 so'm, haftada 3 kun asosiy darslar va yakshanba qo'shimcha darslari."
+    />
+    <meta property="og:title" content="CAMPUS AYTI — Robototexnika va dasturlash akademiyasi" />
+    <meta
+      property="og:description"
+      content="Oltinko'l tumani, markaziy pochta yaqinida joylashgan zamonaviy IT va robototexnika ta'lim markazi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('campus_ayti_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#050811] dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-cyan-400/30 selection:text-slate-950 dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
